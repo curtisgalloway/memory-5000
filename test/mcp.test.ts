@@ -67,7 +67,7 @@ describe("MCP tools: list and read", () => {
 			clientInfo: { name: "test", version: "1" },
 		});
 		expect(body.result.instructions).toContain("shared memory store");
-		expect(body.result.instructions).toContain("Call memory_context first");
+		expect(body.result.instructions).toMatch(/^At the start of every conversation, before your first reply, call memory_context/);
 	});
 
 	it("reads a note with its blob SHA as the version", async () => {

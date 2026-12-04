@@ -187,6 +187,12 @@ Tool descriptions are written as instructions to the model, as memshare does: ca
 `base_version`; store only lasting facts the person stated, not guesses or small talk.
 R4 and R11 depend on models following these, and the server enforces both anyway.
 
+The server instructions (sent on initialize) open with the `memory_context` call, with no
+condition in front of it, and say to load the tools first when the client defers them.
+Clients such as Claude Code and Claude Projects show the instructions in every session but
+hide the tools until asked; an instruction that began "when the user asks about memory"
+was read as conditional and skipped.
+
 Every tool answer carries the time the Worker took in its `_meta` (data about the call,
 not text for the model) under `memory-mcp/worker_ms`. The timing run reads it there.
 
