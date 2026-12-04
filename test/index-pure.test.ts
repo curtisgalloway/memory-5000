@@ -4,7 +4,7 @@
 // The pure pieces of the index: duplicate keys, query building, folder
 // arguments, the context answer, tree diffing, and symlinks in MemoryFS.
 import { describe, expect, it } from "vitest";
-import { buildContext, CONTEXT_CAP_CHARS, isPinned } from "../src/context";
+import { buildContext, CONTEXT_CAP_CHARS, isPinned, OMITTED_TITLE_CHARS } from "../src/context";
 import { MemoryFS } from "../src/memory-fs";
 import { duplicateKeys, folderPrefix, ftsQuery, indexText, MAX_NOTE_BYTES } from "../src/notes";
 import { changedPaths, listNotes, MissingTreeError, TreeCache } from "../src/tree";
@@ -146,6 +146,42 @@ describe("buildContext", () => {
 		expect(JSON.stringify(answer).length).toBeLessThanOrEqual(CONTEXT_CAP_CHARS);
 		expect(answer.notes).toEqual(pinned);
 		expect(answer.not_included).toEqual([{ path: "profile/big.md", title: "Big" }]);
+	});
+
+	it("stays under the cap with many pinned notes, keeping the bodies that fit (#1)", () => {
+		const fixture = (n: number) =>
+			Array.from({ length: n }, (_, i) => {
+				const id = String(i).padStart(3, "0");
+				const title = `Weekly planning and reference note for the synthetic context fixture ${id}`;
+				return {
+					path: `profile/weekly-planning-and-reference-notes-for-synthetic-fixture-${id}.md`,
+					title,
+					text: `# ${title}\n\nPlan the week on Sunday evening and keep the list short.\n`,
+				};
+			});
+		for (const n of [60, 120, 1000]) {
+			const many = fixture(n);
+			const answer = buildContext(many, []);
+			expect(JSON.stringify(answer).length).toBeLessThanOrEqual(CONTEXT_CAP_CHARS);
+			expect(answer.notes.length).toBeGreaterThan(10);
+			expect(answer.notes).toEqual(many.slice(0, answer.notes.length));
+			const named = answer.not_included?.length ?? 0;
+			expect(answer.notes.length + named + (answer.not_included_more ?? 0)).toBe(n);
+			expect(answer.not_included_more).toBeGreaterThan(0);
+			expect(answer.hint).toContain("memory_list");
+			expect(answer.total_notes).toBe(n);
+		}
+	});
+
+	it("cuts a long title when it names a left-out pinned note", () => {
+		const big = {
+			path: "profile/big.md",
+			title: "T".repeat(5000),
+			text: "x".repeat(CONTEXT_CAP_CHARS),
+		};
+		const answer = buildContext([big], []);
+		expect(JSON.stringify(answer).length).toBeLessThanOrEqual(CONTEXT_CAP_CHARS);
+		expect(answer.not_included?.[0].title.length).toBe(OMITTED_TITLE_CHARS);
 	});
 
 	it("pins only the profile and preferences folders", () => {

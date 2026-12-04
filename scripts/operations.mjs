@@ -7,14 +7,15 @@
 // `artifactsEventsAdaptiveGroups` (Artifacts docs, "Metrics", read 2026-11-25:
 // 31 days are kept; event types push, pull, create, fork, delete).
 //
-// How the bill counts them (Artifacts docs, "Pricing", read 2026-11-25): a
-// pull (clone or fetch), push, create, fork or delete is one operation each;
-// reads of repo content (files, trees, commits, logs) are billed at 100 to 1;
-// 10,000 operations a month are included. The metrics show actual events, not
-// billed operations. Seen in the data on 2026-11-25: content reads appear as
-// type "read", and minting a repo token as "token_create", which the pricing
-// page does not list as billed. The script prints every event type it gets
-// and estimates the bill as the five one-each types plus reads / 100.
+// How the bill counts them (Artifacts docs, "Pricing"): a pull (clone or
+// fetch), push, create, fork or delete is one operation each; reads of repo
+// content (files, trees, commits, logs) are billed at 100 to 1; repo-token
+// operations at 5 to 1; 10,000 operations a month are included. The metrics
+// show actual events, not billed operations. Seen in the data on 2026-11-25:
+// content reads appear as type "read", and minting a repo token as
+// "token_create". The script prints every event row it gets and estimates the
+// bill with scripts/lib/billing.mjs: the five one-each types, plus reads / 100,
+// plus token creations / 5.
 //
 // The API token comes from the environment (CLOUDFLARE_API_TOKEN) or, failing
 // that, from Wrangler's own sign-in; it is held in memory and never printed.
@@ -28,6 +29,7 @@
 // Usage: node scripts/operations.mjs [--days 1] [--env NAME | --namespace NAME]
 import { execFileSync } from "node:child_process";
 import { option } from "./lib/client.mjs";
+import { estimateBilled } from "./lib/billing.mjs";
 import { loadDeploy } from "./lib/configure.mjs";
 
 const days = Number(option("days", "1"));
@@ -91,28 +93,23 @@ if (!response.ok || !body || body.errors?.length) {
 	process.exit(1);
 }
 
-const BILLED_ONE_EACH = new Set(["push", "pull", "create", "fork", "delete"]);
 const groups = body.data?.viewer?.accounts?.[0]?.artifactsEventsAdaptiveGroups ?? [];
-const perRepo = {};
+const rows = [];
 console.log(`Artifacts events, ${namespace ? `namespace ${namespace}` : "all namespaces"}, ${since.toISOString()} to ${until.toISOString()}`);
 console.log(["date", "namespace/repo", "kind", "type", "count"].join("\t"));
 for (const group of groups) {
 	const { date, repositoryNamespace, eventKind, eventType } = group.dimensions;
 	// Two namespaces may each hold a repo of the same name: count them apart.
-	const repositoryName = `${repositoryNamespace}/${group.dimensions.repositoryName}`;
-	console.log([date, repositoryName, eventKind, eventType, group.count].join("\t"));
-	if (eventKind !== "action") continue;
-	const counts = (perRepo[repositoryName] ??= { each: 0, reads: 0 });
-	if (BILLED_ONE_EACH.has(eventType)) counts.each += group.count;
-	else if (eventType === "read") counts.reads += group.count;
+	const repo = `${repositoryNamespace}/${group.dimensions.repositoryName}`;
+	console.log([date, repo, eventKind, eventType, group.count].join("\t"));
+	rows.push({ repo, eventKind, eventType, count: group.count });
 }
 console.log("");
 let total = 0;
-for (const [repo, counts] of Object.entries(perRepo)) {
-	const billed = counts.each + Math.ceil(counts.reads / 100);
-	total += billed;
+for (const [repo, counts] of Object.entries(estimateBilled(rows))) {
+	total += counts.billed;
 	console.log(
-		`${repo}: about ${billed} billed operations in ${days} day(s) (${counts.each} pulls, pushes, creates, forks and deletes; ${counts.reads} content reads at 100 to 1)`,
+		`${repo}: about ${counts.billed} billed operations in ${days} day(s) (${counts.each} pulls, pushes, creates, forks and deletes; ${counts.reads} content reads at 100 to 1; ${counts.tokens} token creations at 5 to 1)`,
 	);
 }
 console.log(

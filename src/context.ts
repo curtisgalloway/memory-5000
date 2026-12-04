@@ -31,6 +31,8 @@ export interface ContextAnswer {
 	notes: PinnedNote[];
 	/** Profile and preferences notes left out to stay under the cap; read them with memory_read. */
 	not_included?: { path: string; title: string }[];
+	/** How many more left-out profile and preferences notes are not named in not_included. */
+	not_included_more?: number;
 	/** Every other note, when the list fits. */
 	catalog?: CatalogEntry[];
 	/** Note counts by folder, when the list of notes does not fit. */
@@ -57,6 +59,23 @@ function countBy(others: CatalogEntry[], key: (path: string) => string) {
 const FOLDER_HINT =
 	"Too many notes to list here. Use memory_search, or memory_list with a folder.";
 
+const PINNED_HINT =
+	"Some profile and preferences notes are left out. Find them with memory_list on the " +
+	"profile/ or preferences/ folder, then read them with memory_read.";
+
+/** A title longer than this is cut in a not_included entry, so one entry stays small. */
+export const OMITTED_TITLE_CHARS = 120;
+
+type Omitted = { path: string; title: string };
+
+function describe(note: PinnedNote): Omitted {
+	const title =
+		note.title.length > OMITTED_TITLE_CHARS
+			? `${note.title.slice(0, OMITTED_TITLE_CHARS - 1)}\u2026`
+			: note.title;
+	return { path: note.path, title };
+}
+
 export function buildContext(
 	pinned: PinnedNote[],
 	others: CatalogEntry[],
@@ -78,32 +97,51 @@ export function buildContext(
 		},
 	];
 	const smallest = forms[forms.length - 1];
+	// Left-out pinned notes are named while they fit; the rest are only counted, and a
+	// fixed hint says where to find them, so the answer stays bounded however many
+	// pinned notes there are.
 	const assemble = (
 		notes: PinnedNote[],
-		left: { path: string; title: string }[],
+		named: Omitted[],
+		more: number,
 		form: Partial<ContextAnswer>,
-	): ContextAnswer => ({
-		notes,
-		...(left.length > 0 ? { not_included: left } : {}),
-		...form,
-		total_notes: total,
-	});
+	): ContextAnswer => {
+		const omitted = named.length + more > 0;
+		const hint = [form.hint, omitted ? PINNED_HINT : undefined].filter(Boolean).join(" ");
+		return {
+			notes,
+			...(named.length > 0 ? { not_included: named } : {}),
+			...(more > 0 ? { not_included_more: more } : {}),
+			...form,
+			total_notes: total,
+			...(hint ? { hint } : {}),
+		};
+	};
 
-	// Pinned notes go in whole, in path order, while the answer still fits with the
-	// smallest catalog; one that does not fit is named so the model can read it.
+	// 1. Pinned notes go in whole, in path order, while the answer still fits with the
+	// smallest catalog and the notes not yet placed counted (not named).
 	const notes: PinnedNote[] = [];
-	const left: { path: string; title: string }[] = [];
+	const left: PinnedNote[] = [];
 	for (const [i, note] of pinned.entries()) {
-		const rest = pinned.slice(i + 1).map((n) => ({ path: n.path, title: n.title }));
-		if (size(assemble([...notes, note], [...left, ...rest], smallest)) <= cap) {
+		const unplaced = left.length + (pinned.length - i - 1);
+		if (size(assemble([...notes, note], [], unplaced, smallest)) <= cap) {
 			notes.push(note);
 		} else {
-			left.push({ path: note.path, title: note.title });
+			left.push(note);
 		}
 	}
+	// 2. Name the left-out notes, in path order, while the answer fits; count the rest.
+	const named: Omitted[] = [];
+	for (const note of left) {
+		const candidate = [...named, describe(note)];
+		if (size(assemble(notes, candidate, left.length - candidate.length, smallest)) > cap) break;
+		named.push(candidate[candidate.length - 1]);
+	}
+	const more = left.length - named.length;
+	// 3. The richest catalog that still fits.
 	for (const form of forms) {
-		const answer = assemble(notes, left, form);
+		const answer = assemble(notes, named, more, form);
 		if (size(answer) <= cap) return answer;
 	}
-	return assemble(notes, left, smallest);
+	return assemble(notes, named, more, smallest);
 }
