@@ -44,7 +44,9 @@ details.
 
 ## Deploy your own
 
-About 20 minutes. The steps use the environment name `production`; any name works.
+About 20 minutes. An agent with this repo's plugin installed can walk you through it:
+the `deploy-memory-mcp` skill (see "Teach the client to use it" below). The steps use
+the environment name `production`; any name works.
 
 1. Get the code and sign in to Cloudflare.
 
@@ -125,7 +127,8 @@ with that client's vendor.
 ### Teach the client to use it
 
 A connected client gets the tools and a short set of server instructions. The
-[`plugin/`](plugin/) directory adds a skill, `shared-memory`, with the full habits: call
+[`plugin/`](plugin/) directory adds two skills. `deploy-memory-mcp` walks through the steps above.
+`shared-memory` teaches the full habits: call
 `memory_context` first, search before writing, and where each kind of note goes. It
 carries no server address, so connect the server as above as well. Add this repository
 as a plugin marketplace, then install the `memory-mcp` plugin:
