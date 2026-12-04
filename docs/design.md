@@ -167,7 +167,7 @@ in full by `memory_context`.
 
 | Tool | Input | Output | Served by |
 |---|---|---|---|
-| `memory_context` | none | `notes`: every `profile/` and `preferences/` note in full; then `catalog` (path, title, summary of every other note) or, when that would not fit, `folders` with note counts. Capped at 8,000 characters. `not_included` lists a pinned note too large for the cap. | index |
+| `memory_context` | none | `notes`: every `profile/` and `preferences/` note in full; then `catalog` (path, title, summary of every other note) or, when that would not fit, `folders` with note counts. Capped at 8,000 characters. Pinned notes that do not fit are named in `not_included` (titles cut to 120 characters) while the names fit, and any beyond that are only counted in `not_included_more`; `hint` then points to `memory_list` on those folders. | index |
 | `memory_search` | `query`, optional `folder`, `limit` (default 10) | `results`: ranked `path`, `title`, `snippet` | index |
 | `memory_read` | `path`, optional `ref` (commit) | `text`, `version` (blob SHA), `updated_at`, `author` (both null when not known) | binding `readFile`; `updated_at` and `author` from MemoryStore SQLite |
 | `memory_list` | optional `folder` | `notes` (at most 500) and `truncated` | index |
