@@ -31,15 +31,16 @@ const MAX_QUERY_ARG = 1000;
 const VERSION = /^[0-9a-f]{40}$/;
 
 const SERVER_INSTRUCTIONS =
+	"At the start of every conversation, before your first reply, call memory_context once. " +
+	"If the memory_* tools are deferred or not yet loaded, load them first. memory_context " +
+	"returns who the user is, how they like answers, and a list of what else is stored. " +
 	"This server is the user's shared memory store: Markdown notes in a git repository that " +
 	"every one of the user's AI clients (claude.ai, Claude Code and others) reads and writes " +
 	"through the memory_* tools. It is separate from any memory built into the client you are " +
 	"running in. A note saved to built-in memory is not visible here, and a note here is not " +
 	"in built-in memory. When the user asks about or asks you to remember something across " +
-	"their clients, use these tools. Call memory_context first, once, at the start of a " +
-	"conversation: it returns who the user is, how they like answers, and a list of what else " +
-	"is stored. Use memory_search to find a note, and search before you write one, so you " +
-	"update the existing note in place of adding a second one.";
+	"their clients, use these tools. Use memory_search to find a note, and search before you " +
+	"write one, so you update the existing note in place of adding a second one.";
 
 type Outcome =
 	| "ok"

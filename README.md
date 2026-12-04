@@ -44,7 +44,9 @@ details.
 
 ## Deploy your own
 
-About 20 minutes. The steps use the environment name `production`; any name works.
+About 20 minutes. An agent with this repo's plugin installed can walk you through it:
+the `deploy-memory-mcp` skill (see "Teach the client to use it" below). The steps use
+the environment name `production`; any name works.
 
 1. Get the code and sign in to Cloudflare.
 
@@ -121,6 +123,27 @@ registers itself and sends you through GitHub sign-in once.
 
 Every connected client can read every note, so connecting a client shares the store
 with that client's vendor.
+
+### Teach the client to use it
+
+A connected client gets the tools and a short set of server instructions. The
+[`plugin/`](plugin/) directory adds two skills. `deploy-memory-mcp` walks through the steps above.
+`shared-memory` teaches the full habits: call
+`memory_context` first, search before writing, and where each kind of note goes. It
+carries no server address, so connect the server as above as well. Add this repository
+as a plugin marketplace, then install the `memory-mcp` plugin:
+
+- **claude.ai:** in the plugin settings, add a marketplace from GitHub with
+  `curtisgalloway/memory-mcp`, then install `memory-mcp` from it.
+- **Claude Code:**
+
+  ```bash
+  claude plugin marketplace add curtisgalloway/memory-mcp
+  claude plugin install memory-mcp@memory-mcp
+  ```
+
+Bump `version` in `plugin/.claude-plugin/plugin.json` whenever the skill changes;
+clients reinstall a plugin only when its version changes.
 
 ## Keep your own copy
 
