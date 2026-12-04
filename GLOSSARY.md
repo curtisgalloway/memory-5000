@@ -12,6 +12,8 @@ Plain-language meanings of the borrowed and coined terms used in this repo.
 | **MCP** (Model Context Protocol) | A standard way for an AI client to call tools a server offers. |
 | **MCP server, remote** | An MCP server reached over HTTPS on the internet, rather than started on the same machine as the client. |
 | **Connector** (claude.ai) | claude.ai's name for a remote MCP server the user has added in settings. |
+| **Plugin** (Claude) | A bundle of skills and settings that claude.ai and Claude Code install from a *marketplace*, a git repo with a `.claude-plugin/marketplace.json` listing its plugins. |
+| **Skill** | A Markdown file of instructions (`SKILL.md`) that an agent loads when its description matches the task. |
 | **Tool** | One function the MCP server offers, such as `memory_search`. |
 | **Note** | One memory: a Markdown file in the memory repo. |
 | **Worker** (Cloudflare) | A small program Cloudflare runs on its servers for each HTTP request. No disk, no `git` program. |

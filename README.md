@@ -122,6 +122,26 @@ registers itself and sends you through GitHub sign-in once.
 Every connected client can read every note, so connecting a client shares the store
 with that client's vendor.
 
+### Teach the client to use it
+
+A connected client gets the tools and a short set of server instructions. The
+[`plugin/`](plugin/) directory adds a skill, `shared-memory`, with the full habits: call
+`memory_context` first, search before writing, and where each kind of note goes. It
+carries no server address, so connect the server as above as well. Add this repository
+as a plugin marketplace, then install the `memory-mcp` plugin:
+
+- **claude.ai:** in the plugin settings, add a marketplace from GitHub with
+  `curtisgalloway/memory-mcp`, then install `memory-mcp` from it.
+- **Claude Code:**
+
+  ```bash
+  claude plugin marketplace add curtisgalloway/memory-mcp
+  claude plugin install memory-mcp@memory-mcp
+  ```
+
+Bump `version` in `plugin/.claude-plugin/plugin.json` whenever the skill changes;
+clients reinstall a plugin only when its version changes.
+
 ## Keep your own copy
 
 [`archive/`](archive/) is a small job for a Linux machine you own. It fetches the notes

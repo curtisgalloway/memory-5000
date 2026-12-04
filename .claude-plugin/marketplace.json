@@ -1,0 +1,17 @@
+{
+  "name": "memory-mcp",
+  "owner": {
+    "name": "curtisgalloway",
+    "url": "https://github.com/curtisgalloway"
+  },
+  "metadata": {
+    "description": "The memory-mcp client plugin: a skill that tells an agent how to use a memory-mcp server it is connected to."
+  },
+  "plugins": [
+    {
+      "name": "memory-mcp",
+      "source": "./plugin",
+      "description": "How to use a memory-mcp server: call memory_context at the start of a session, search before writing, and keep lasting preferences where every client sees them. Connect the server itself separately, as a connector or MCP server."
+    }
+  ]
+}
