@@ -32,7 +32,9 @@ const VERSION = /^[0-9a-f]{40}$/;
 
 const SERVER_INSTRUCTIONS =
 	"At the start of every conversation, before your first reply, call memory_context once. " +
-	"If the memory_* tools are deferred or not yet loaded, load them first. memory_context " +
+	"If the memory_* tools are deferred or not yet loaded, load them first. Other memory " +
+	"tools with similar names (a client's own memory_list, memory_read or memory folders) are " +
+	"a different store: using them does not replace this call. memory_context " +
 	"returns who the user is, how they like answers, and a list of what else is stored. " +
 	"This server is the user's shared memory store: Markdown notes in a git repository that " +
 	"every one of the user's AI clients (claude.ai, Claude Code and others) reads and writes " +
