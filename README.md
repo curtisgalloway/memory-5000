@@ -118,8 +118,11 @@ registers itself and sends you through GitHub sign-in once.
   claude mcp add --transport http --scope user memory https://memory-mcp.YOUR-SUBDOMAIN.workers.dev/mcp
   ```
 
-- **ChatGPT and other clients:** add the MCP address wherever the client accepts a
-  remote MCP server that uses OAuth.
+- **ChatGPT:** at chatgpt.com/plugins, choose **+** → **Add custom MCP server**, paste
+  the MCP address, pick OAuth, and choose **Create as a plugin**. The address stays in
+  your account.
+- **Other clients:** add the MCP address wherever the client accepts a remote MCP
+  server that uses OAuth.
 
 Every connected client can read every note, so connecting a client shares the store
 with that client's vendor.
@@ -142,8 +145,33 @@ as a plugin marketplace, then install the `memory-mcp` plugin:
   claude plugin install memory-mcp@memory-mcp
   ```
 
-Bump `version` in `plugin/.claude-plugin/plugin.json` whenever the skill changes;
-clients reinstall a plugin only when its version changes.
+- **ChatGPT desktop app and Codex:** they read the same marketplace file.
+
+  ```bash
+  codex plugin marketplace add curtisgalloway/memory-mcp
+  ```
+
+  Restart the ChatGPT desktop app, then install `memory-mcp` from the Plugins
+  Directory. Skills from your own marketplace load in the desktop app and Codex; OpenAI
+  does not say whether plain web chat loads them.
+
+`plugin/.claude-plugin/plugin.json` is the Claude manifest and `plugin/plugin.json` is
+the portable one that ChatGPT and Codex prefer. Keep them in step, and bump `version` in
+both whenever a skill changes; clients reinstall a plugin only when its version changes.
+
+### Make sure it is called first
+
+Server instructions and skills ask the client to call `memory_context` before its first
+reply, but a client can still skip it, for example when it has its own memory tools with
+similar names. A line in the client's standing instructions is the strongest nudge:
+
+> At the start of every conversation, before your first reply, call `memory_context`
+> from memory-mcp, even for a short task.
+
+- **claude.ai:** Settings → Profile → personal preferences. This reaches chats,
+  Projects and Claude Code on the web.
+- **Claude Code:** your user `CLAUDE.md`.
+- **ChatGPT:** custom instructions.
 
 ## Keep your own copy
 
