@@ -34,13 +34,20 @@ not apply. Say nothing about it and let the client use its own memory as usual.
 
 1. If the `memory_*` tools are deferred, load them (in Claude Code, `ToolSearch` with
    `select:` and the tool names).
-2. Call `memory_context` once, before the first reply. It returns every note under
-   `profile/` (who the user is) and `preferences/` (how they want work done) in full, and a
-   catalog of everything else.
-3. Follow the `preferences/` notes as the user's standing instructions. Where the user's
+2. Call `memory_context` once, before the first reply, in every session. A short task
+   is no exception: "fix the broken server" needs to know which server and how the user
+   wants it handled.
+3. Read what it returns. `notes` holds the `profile/` (who the user is) and `preferences/`
+   (how they want work done) notes that fit under the answer's size cap, in full. It is
+   not always all of them:
+   - `not_included` names pinned notes that did not fit. Read with `memory_read` each one
+     whose title bears on the task.
+   - `not_included_more` counts further pinned notes that are not even named. When it is
+     present, run `memory_list` on `profile/` and `preferences/` to see them all.
+   - `catalog` lists every other note, or `folders` gives counts by folder when the list
+     does not fit; use `memory_search` from there.
+4. Follow the `preferences/` notes as the user's standing instructions. Where the user's
    message in this session differs, the message wins.
-
-Skip this only for a one-line task that no preference could change.
 
 ## Finding something
 

@@ -244,12 +244,13 @@ export function createServer(): McpServer {
 		{
 			description:
 				"Call this first, once, at the start of a conversation. It returns the user's shared " +
-				"memory in brief: every note under profile/ (who the user is) and preferences/ (how " +
+				"memory in brief: the notes under profile/ (who the user is) and preferences/ (how " +
 				"they like answers) in full, and a catalog of all other notes with path, title and " +
-				"summary. The answer has a size cap: a profile or preferences note too large to fit " +
-				"is named under not_included, so read it with memory_read; and when there are too " +
-				"many notes to list, the catalog is note counts by folder, so use memory_search or " +
-				"memory_list from there. Takes no input.",
+				"summary. The answer has a size cap: a profile or preferences note that does not fit " +
+				"is named under not_included, so read it with memory_read; not_included_more counts " +
+				"left-out notes too many to name, so then use memory_list on profile/ and " +
+				"preferences/; and when there are too many notes to list, the catalog is note counts " +
+				"by folder, so use memory_search or memory_list from there. Takes no input.",
 			inputSchema: {},
 		},
 		() =>
