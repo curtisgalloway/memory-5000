@@ -32,7 +32,9 @@ const VERSION = /^[0-9a-f]{40}$/;
 
 const SERVER_INSTRUCTIONS =
 	"At the start of every conversation, before your first reply, call memory_context once. " +
-	"If the memory_* tools are deferred or not yet loaded, load them first. memory_context " +
+	"If the memory_* tools are deferred or not yet loaded, load them first. Other memory " +
+	"tools with similar names (a client's own memory_list, memory_read or memory folders) are " +
+	"a different store: using them does not replace this call. memory_context " +
 	"returns who the user is, how they like answers, and a list of what else is stored. " +
 	"This server is the user's shared memory store: Markdown notes in a git repository that " +
 	"every one of the user's AI clients (claude.ai, Claude Code and others) reads and writes " +
@@ -244,12 +246,13 @@ export function createServer(): McpServer {
 		{
 			description:
 				"Call this first, once, at the start of a conversation. It returns the user's shared " +
-				"memory in brief: every note under profile/ (who the user is) and preferences/ (how " +
+				"memory in brief: the notes under profile/ (who the user is) and preferences/ (how " +
 				"they like answers) in full, and a catalog of all other notes with path, title and " +
-				"summary. The answer has a size cap: a profile or preferences note too large to fit " +
-				"is named under not_included, so read it with memory_read; and when there are too " +
-				"many notes to list, the catalog is note counts by folder, so use memory_search or " +
-				"memory_list from there. Takes no input.",
+				"summary. The answer has a size cap: a profile or preferences note that does not fit " +
+				"is named under not_included, so read it with memory_read; not_included_more counts " +
+				"left-out notes too many to name, so then use memory_list on profile/ and " +
+				"preferences/; and when there are too many notes to list, the catalog is note counts " +
+				"by folder, so use memory_search or memory_list from there. Takes no input.",
 			inputSchema: {},
 		},
 		() =>

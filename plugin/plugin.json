@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "memory-mcp",
+  "version": "2026.1205.0",
+  "description": "Deploy a memory-mcp server, and use it well: call memory_context at the start of a session, search before writing, and keep lasting preferences where every client sees them. Connect the server itself separately, as a connector or MCP server.",
+  "author": {
+    "name": "curtisgalloway",
+    "url": "https://github.com/curtisgalloway"
+  },
+  "homepage": "https://github.com/curtisgalloway/memory-mcp",
+  "repository": "https://github.com/curtisgalloway/memory-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["memory", "mcp"]
+}
