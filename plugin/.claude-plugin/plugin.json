@@ -1,6 +1,6 @@
 {
   "name": "memory-mcp",
-  "version": "2026.1204.0",
+  "version": "2026.1205.0",
   "description": "Deploy a memory-mcp server, and use it well: call memory_context at the start of a session, search before writing, and keep lasting preferences where every client sees them. Connect the server itself separately, as a connector or MCP server.",
   "author": {
     "name": "curtisgalloway",

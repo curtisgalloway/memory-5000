@@ -118,8 +118,11 @@ registers itself and sends you through GitHub sign-in once.
   claude mcp add --transport http --scope user memory https://memory-mcp.YOUR-SUBDOMAIN.workers.dev/mcp
   ```
 
-- **ChatGPT and other clients:** add the MCP address wherever the client accepts a
-  remote MCP server that uses OAuth.
+- **ChatGPT:** open [chatgpt.com/plugins](https://chatgpt.com/plugins), select **+**,
+  then **Add custom MCP server**. Enter the MCP address, choose OAuth, accept the
+  warning, and select **Create as a plugin**.
+- **Other clients:** add the MCP address wherever the client accepts a remote MCP
+  server that uses OAuth.
 
 Every connected client can read every note, so connecting a client shares the store
 with that client's vendor.
@@ -142,8 +145,21 @@ as a plugin marketplace, then install the `memory-mcp` plugin:
   claude plugin install memory-mcp@memory-mcp
   ```
 
-Bump `version` in `plugin/.claude-plugin/plugin.json` whenever the skill changes;
-clients reinstall a plugin only when its version changes.
+- **ChatGPT desktop app and Codex:** they read the same marketplace file.
+
+  ```bash
+  codex plugin marketplace add curtisgalloway/memory-mcp
+  ```
+
+  Restart the ChatGPT desktop app, then install `memory-mcp` from the Plugins
+  Directory. The skills load in Work mode and in Codex. If a ChatGPT chat does not
+  call `memory_context` on its own, add a line to ChatGPT's custom instructions that
+  tells it to.
+
+`plugin/plugin.json` is the portable manifest that ChatGPT and Codex prefer;
+`plugin/.claude-plugin/plugin.json` is Claude's. Keep their `name`, `version` and
+`description` the same, and bump `version` in both whenever a skill changes; clients
+reinstall a plugin only when its version changes.
 
 ## Keep your own copy
 
