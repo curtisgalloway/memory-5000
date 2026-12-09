@@ -114,7 +114,7 @@ test("the generated config has the deployed shape and shares the tracked wrangle
 	assert.equal(config.compatibility_date, tracked.compatibility_date);
 	assert.deepEqual(config.compatibility_flags, tracked.compatibility_flags);
 	assert.equal(config.workers_dev, true);
-	assert.deepEqual(config.observability, { enabled: true });
+	assert.deepEqual(config.observability, { enabled: true, issues: { enabled: true } });
 	assert.equal("env" in config, false);
 	assert.deepEqual(config.artifacts, [{ binding: "ARTIFACTS", namespace: "notes" }]);
 	assert.deepEqual(config.durable_objects, tracked.durable_objects);
