@@ -152,7 +152,8 @@ export function buildConfig(values, tracked) {
 		compatibility_date: tracked.compatibility_date,
 		compatibility_flags: tracked.compatibility_flags,
 		workers_dev: true,
-		observability: { enabled: true },
+		// A deploy that leaves issues out turns Workers Issues off.
+		observability: { enabled: true, issues: { enabled: true } },
 		artifacts: [{ binding: "ARTIFACTS", namespace: values.artifactsNamespace }],
 		durable_objects: { bindings: [{ name: "MEMORY_STORE", class_name: "MemoryStore" }] },
 		migrations: [{ tag: "v1", new_sqlite_classes: ["MemoryStore"] }],
