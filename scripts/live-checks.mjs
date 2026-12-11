@@ -25,7 +25,7 @@ if (env !== "staging" && !flag("writes")) {
 	process.exit(2);
 }
 
-const CLIENT_NAME = "memory-mcp live checks";
+const CLIENT_NAME = "memory-5000 live checks";
 const token = await signIn(base, CLIENT_NAME);
 const runId = `c${Date.now().toString(36)}`;
 const first = `checks/${runId}/first.md`;

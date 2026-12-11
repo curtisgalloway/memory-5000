@@ -9,7 +9,7 @@ import { createServer } from "node:http";
 import { baseUrl, loadDeploy } from "./configure.mjs";
 
 /** The `_meta` key the Worker reports its own time under (src/mcp.ts). */
-export const WORKER_MS_META = "memory-mcp/worker_ms";
+export const WORKER_MS_META = "memory-5000/worker_ms";
 
 export function option(name, fallback) {
 	const i = process.argv.indexOf(`--${name}`);

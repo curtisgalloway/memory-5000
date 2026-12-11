@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Curtis Galloway
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# memory-mcp — agent instructions
+# memory-5000 — agent instructions
 
 - Read [docs/design.md](docs/design.md) before changing behavior, and update it in the
   same change when behavior changes.

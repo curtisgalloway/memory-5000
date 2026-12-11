@@ -1,6 +1,6 @@
 {
-	"workerName": "memory-mcp",
-	"mcpResource": "https://memory-mcp.REPLACE-WITH-YOUR-WORKERS-SUBDOMAIN.workers.dev/mcp",
+	"workerName": "memory-5000",
+	"mcpResource": "https://memory-5000.REPLACE-WITH-YOUR-WORKERS-SUBDOMAIN.workers.dev/mcp",
 	"artifactsNamespace": "memory",
 	"memoryRepo": "memory",
 	"kvNamespaceId": "REPLACE-WITH-THE-32-CHARACTER-KV-NAMESPACE-ID",

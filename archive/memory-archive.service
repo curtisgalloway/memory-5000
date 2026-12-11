@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Curtis Galloway
 # SPDX-License-Identifier: Apache-2.0
 #
-# One run of the memory-mcp archive job. Setup and runbook: README.md beside
+# One run of the memory-5000 archive job. Setup and runbook: README.md beside
 # this file.
 [Unit]
-Description=Fetch the memory-mcp notes repo into a local archive clone
+Description=Fetch the memory-5000 notes repo into a local archive clone
 After=network-online.target
 Wants=network-online.target
 

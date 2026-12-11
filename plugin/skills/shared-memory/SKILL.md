@@ -1,6 +1,6 @@
 ---
 name: shared-memory
-description: Use the shared memory server (memory-mcp) whose tools are named memory_*. Applies only when memory_* tools are available, loaded or deferred. Load it at the start of such a session, and when the user says "remember", "save this", "what do you know about me", or asks about a preference, rule or past decision.
+description: Use the shared memory server (memory-5000) whose tools are named memory_*. Applies only when memory_* tools are available, loaded or deferred. Load it at the start of such a session, and when the user says "remember", "save this", "what do you know about me", or asks about a preference, rule or past decision.
 ---
 
 <!--
@@ -10,18 +10,18 @@ SPDX-License-Identifier: Apache-2.0
 
 # Shared memory: one memory for every client
 
-[memory-mcp](https://github.com/curtisgalloway/memory-mcp) is a remote MCP server that
+[memory-5000](https://github.com/curtisgalloway/memory-5000) is a remote MCP server that
 keeps the user's memory as Markdown notes in a git repository. claude.ai, Claude Code,
 Codex and any other MCP client read and write the same notes, so a rule the user gives
 one client reaches all of them.
 
 It is separate from any memory built into the client. A note in Claude Code auto-memory,
 a Projects memory folder or ChatGPT memory is invisible to every other client. A note in
-memory-mcp is visible to all of them.
+memory-5000 is visible to all of them.
 
 ## Requirements
 
-The memory-mcp server, added as a connector (claude.ai) or an MCP server (Claude Code,
+The memory-5000 server, added as a connector (claude.ai) or an MCP server (Claude Code,
 Codex). Its tools are `memory_context`, `memory_search`, `memory_read`, `memory_write`,
 `memory_list`, `memory_history` and `memory_delete`. Some clients prefix them, for example
 `mcp__memory-<id>__memory_context`. The repository's README covers setup. This plugin carries only this skill, not the
@@ -77,7 +77,7 @@ Never save a secret. The server refuses text that looks like a credential.
 
 | What it is | Where it goes |
 | --- | --- |
-| A preference or rule the user wants everywhere | memory-mcp `preferences/` |
-| A fact about the user | memory-mcp `profile/` |
+| A preference or rule the user wants everywhere | memory-5000 `preferences/` |
+| A fact about the user | memory-5000 `profile/` |
 | A note that only helps future sessions in one repo | that client's own memory (for example Claude Code auto-memory) |
 | Anything a repo, issue tracker or git history holds | leave it there |
