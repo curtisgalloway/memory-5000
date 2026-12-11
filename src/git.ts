@@ -198,8 +198,8 @@ export async function applyChange(
 		fs,
 		dir: DIR,
 		message: change.message,
-		author: { name: change.author, email: "client@memory-mcp.invalid", timestamp },
-		committer: { name: "memory-mcp", email: "server@memory-mcp.invalid", timestamp },
+		author: { name: change.author, email: "client@memory-5000.invalid", timestamp },
+		committer: { name: "memory-5000", email: "server@memory-5000.invalid", timestamp },
 	});
 
 	try {

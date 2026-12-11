@@ -13,7 +13,7 @@
 import { adminReindex, flag, signIn, target } from "./lib/client.mjs";
 
 const { base } = target();
-const token = await signIn(base, "memory-mcp reindex script");
+const token = await signIn(base, "memory-5000 reindex script");
 const result = await adminReindex(base, token, flag("full"));
 // The answer holds counts and a state, never a path or note text.
 console.log(`HTTP ${result.status} in ${result.ms} ms\n${result.text}`);

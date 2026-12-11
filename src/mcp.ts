@@ -73,7 +73,7 @@ interface ToolResult {
  * it from the response, so it does not depend on the log stream delivering
  * every line.
  */
-export const WORKER_MS_META = "memory-mcp/worker_ms";
+export const WORKER_MS_META = "memory-5000/worker_ms";
 
 function success(value: unknown): ToolResult {
 	return { content: [{ type: "text", text: JSON.stringify(value) }] };
@@ -237,7 +237,7 @@ function invalidQuery(message: string): ToolDone {
 
 export function createServer(): McpServer {
 	const server = new McpServer(
-		{ name: "memory-mcp", version: SERVER_VERSION },
+		{ name: "memory-5000", version: SERVER_VERSION },
 		{ instructions: SERVER_INSTRUCTIONS },
 	);
 

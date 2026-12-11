@@ -61,7 +61,7 @@ Plain-language meanings of the borrowed and coined terms used in this repo.
 | **KV namespace** (Cloudflare) | A small key-value store. This server keeps its sign-in records (grants and registered clients) in one; each environment has its own. |
 | **Operation** (Artifacts) | The unit Artifacts bills by. A pull (a clone or a fetch), a push, and creating, forking or deleting a repo are one each; reading files, trees, commits or logs through the binding is billed at 100 reads to one operation. 10,000 a month are included. |
 | **Subrequest** (Cloudflare) | One call a Worker makes to another service while answering a request. The paid plan allows 10,000 for one request. |
-| **`_meta`** (MCP) | The part of a tool's answer that carries data about the call itself, for the program that made it and not for the model. This server puts one number there, `memory-mcp/worker_ms`: how long the Worker took. |
+| **`_meta`** (MCP) | The part of a tool's answer that carries data about the call itself, for the program that made it and not for the model. This server puts one number there, `memory-5000/worker_ms`: how long the Worker took. |
 | **Timing run** | 50 calls to each tool against a deployed server, to check requirement R8's limits (`scripts/timing.mjs`). |
 | **`workers.dev`** | The free subdomain Cloudflare gives each deployed Worker. |
 | **Archive** (this project) | A full git clone of the notes repo on a machine you own, updated on a timer. See [`archive/`](archive/). |

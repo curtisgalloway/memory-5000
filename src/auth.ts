@@ -87,7 +87,7 @@ async function verifyGithubAccount(
 			headers: {
 				Accept: "application/json",
 				"Content-Type": "application/json",
-				"User-Agent": "memory-mcp",
+				"User-Agent": "memory-5000",
 			},
 			body: JSON.stringify({
 				client_id: env.GITHUB_CLIENT_ID,
@@ -107,7 +107,7 @@ async function verifyGithubAccount(
 			headers: {
 				Accept: "application/json",
 				Authorization: `Bearer ${accessToken}`,
-				"User-Agent": "memory-mcp",
+				"User-Agent": "memory-5000",
 			},
 		});
 		if (!userResponse.ok) return { kind: "upstream_error" };
@@ -211,7 +211,7 @@ async function route(request: Request, env: AuthEnv): Promise<Response> {
 	const url = new URL(request.url);
 	const { origin, pathname } = url;
 	if (pathname === "/" && request.method === "GET") {
-		return plain("memory-mcp: a private MCP server for one person's notes.", 200);
+		return plain("memory-5000: a private MCP server for one person's notes.", 200);
 	}
 	if (pathname === "/authorize" && request.method === "GET") {
 		return showConsent(request, env);

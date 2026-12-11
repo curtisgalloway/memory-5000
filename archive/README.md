@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # memory-archive: a full copy of your notes on a machine you own
 
-memory-mcp keeps its notes as Markdown files in a git repository hosted by
+memory-5000 keeps its notes as Markdown files in a git repository hosted by
 Cloudflare. This directory is a small job that fetches that repository onto a
 Linux machine you control every 15 minutes, so you always hold a complete copy
 with every commit. If the hosted repository changes, breaks or disappears, the
@@ -14,7 +14,7 @@ copy can be pushed anywhere.
 **Terms**
 
 - **Artifacts repo** — a git repository hosted by Cloudflare's Artifacts
-  service. memory-mcp stores your notes in one. See `GLOSSARY.md` in the
+  service. memory-5000 stores your notes in one. See `GLOSSARY.md` in the
   repository root for the project's other terms.
 - **Repo token** — a password for one Artifacts repo. A `read` token can clone
   and fetch but never push. Its text ends in `?expires=<unix time>`.
@@ -101,7 +101,7 @@ them too). The systemd unit supplies them as shown in the next column.
 
 Create a read-only repo token for the notes repo (see Cloudflare's Artifacts
 documentation). With Wrangler it looks like this, with the repo name and
-namespace you gave memory-mcp:
+namespace you gave memory-5000:
 
 ```bash
 npx wrangler artifacts repos issue-token "$REPO" --namespace "$NAMESPACE" --scope read --ttl 31536000 --json

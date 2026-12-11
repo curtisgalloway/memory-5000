@@ -5,7 +5,7 @@
 // Timing run for requirement R8, over all seven tools. Signs in once in the
 // browser, calls each tool N times, and reports each tool's median as the
 // Worker measured it. The Worker's time comes back in every tool result
-// (`_meta`, key "memory-mcp/worker_ms": the same number as its log line's
+// (`_meta`, key "memory-5000/worker_ms": the same number as its log line's
 // "ms"), so all N calls are covered; the log stream (`wrangler tail`), which
 // delivered 15 lines of 50 in one early run, is kept only as a
 // cross-check. Every raw response is written to disk before anything parses it.
@@ -95,7 +95,7 @@ function tailWorkerLogs() {
 	};
 }
 
-const token = await signIn(base, "memory-mcp timing script");
+const token = await signIn(base, "memory-5000 timing script");
 const tail = tailWorkerLogs();
 if (!tailOff) await new Promise((resolve) => setTimeout(resolve, 6000));
 

@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Curtis Galloway
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# memory-mcp
+# memory-5000
 
 One shared memory for claude.ai, Claude Code, ChatGPT and other MCP clients. Memories
 are Markdown files in a git repository hosted on Cloudflare Artifacts. A Cloudflare
@@ -12,6 +12,10 @@ commit that names the client that made it, and a small job can keep a full copy 
 machine you own.
 
 It is built for one person: sign-in accepts exactly one GitHub account.
+
+This project was called memory-mcp until December 2026. An existing deployment keeps
+working after the rename: its Worker name and address come from `deploy/<name>.json`,
+which the rename does not touch.
 
 **Terms** (full list in [GLOSSARY.md](GLOSSARY.md)):
 
@@ -45,14 +49,14 @@ details.
 ## Deploy your own
 
 About 20 minutes. An agent with this repo's plugin installed can walk you through it:
-the `deploy-memory-mcp` skill (see "Teach the client to use it" below). The steps use
+the `deploy-memory-5000` skill (see "Teach the client to use it" below). The steps use
 the environment name `production`; any name works.
 
 1. Get the code and sign in to Cloudflare.
 
    ```bash
-   git clone https://github.com/curtisgalloway/memory-mcp.git
-   cd memory-mcp
+   git clone https://github.com/curtisgalloway/memory-5000.git
+   cd memory-5000
    npm ci
    npx wrangler login
    ```
@@ -63,11 +67,11 @@ the environment name `production`; any name works.
 
    ```bash
    npx wrangler artifacts repos create memory --namespace memory
-   npx wrangler kv namespace create memory-mcp-oauth
+   npx wrangler kv namespace create memory-5000-oauth
    ```
 
 3. Find your Worker's address. It will be
-   `https://memory-mcp.<your-subdomain>.workers.dev`; your subdomain is shown in the
+   `https://memory-5000.<your-subdomain>.workers.dev`; your subdomain is shown in the
    Cloudflare dashboard under Workers & Pages.
 
 4. Create a GitHub OAuth app at <https://github.com/settings/developers> ("New OAuth
@@ -103,7 +107,7 @@ the environment name `production`; any name works.
    the expected answer is HTTP 401.
 
    ```bash
-   curl -s -o /dev/null -w '%{http_code}\n' -X POST https://memory-mcp.YOUR-SUBDOMAIN.workers.dev/mcp
+   curl -s -o /dev/null -w '%{http_code}\n' -X POST https://memory-5000.YOUR-SUBDOMAIN.workers.dev/mcp
    ```
 
 ## Connect your clients
@@ -115,7 +119,7 @@ registers itself and sends you through GitHub sign-in once.
 - **Claude Code:**
 
   ```bash
-  claude mcp add --transport http --scope user memory https://memory-mcp.YOUR-SUBDOMAIN.workers.dev/mcp
+  claude mcp add --transport http --scope user memory https://memory-5000.YOUR-SUBDOMAIN.workers.dev/mcp
   ```
 
 - **ChatGPT:** at chatgpt.com/plugins, choose **+** → **Add custom MCP server**, paste
@@ -130,28 +134,28 @@ with that client's vendor.
 ### Teach the client to use it
 
 A connected client gets the tools and a short set of server instructions. The
-[`plugin/`](plugin/) directory adds two skills. `deploy-memory-mcp` walks through the steps above.
+[`plugin/`](plugin/) directory adds two skills. `deploy-memory-5000` walks through the steps above.
 `shared-memory` teaches the full habits: call
 `memory_context` first, search before writing, and where each kind of note goes. It
 carries no server address, so connect the server as above as well. Add this repository
-as a plugin marketplace, then install the `memory-mcp` plugin:
+as a plugin marketplace, then install the `memory-5000` plugin:
 
 - **claude.ai:** in the plugin settings, add a marketplace from GitHub with
-  `curtisgalloway/memory-mcp`, then install `memory-mcp` from it.
+  `curtisgalloway/memory-5000`, then install `memory-5000` from it.
 - **Claude Code:**
 
   ```bash
-  claude plugin marketplace add curtisgalloway/memory-mcp
-  claude plugin install memory-mcp@memory-mcp
+  claude plugin marketplace add curtisgalloway/memory-5000
+  claude plugin install memory-5000@memory-5000
   ```
 
 - **ChatGPT desktop app and Codex:** they read the same marketplace file.
 
   ```bash
-  codex plugin marketplace add curtisgalloway/memory-mcp
+  codex plugin marketplace add curtisgalloway/memory-5000
   ```
 
-  Restart the ChatGPT desktop app, then install `memory-mcp` from the Plugins
+  Restart the ChatGPT desktop app, then install `memory-5000` from the Plugins
   Directory. Skills from your own marketplace load in the desktop app and Codex; OpenAI
   does not say whether plain web chat loads them.
 
@@ -166,7 +170,7 @@ reply, but a client can still skip it, for example when it has its own memory to
 similar names. A line in the client's standing instructions is the strongest nudge:
 
 > At the start of every conversation, before your first reply, call `memory_context`
-> from memory-mcp, even for a short task.
+> from memory-5000, even for a short task.
 
 - **claude.ai:** Settings → Profile → personal preferences. This reaches chats,
   Projects and Claude Code on the web.

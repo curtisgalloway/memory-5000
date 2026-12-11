@@ -1,6 +1,6 @@
 ---
-name: deploy-memory-mcp
-description: Walk the user through deploying their own memory-mcp server on Cloudflare and connecting their AI clients to it. Use when the user wants to set up, install, deploy or self-host memory-mcp or a shared memory for their AI clients, or when the shared-memory skill finds no server yet.
+name: deploy-memory-5000
+description: Walk the user through deploying their own memory-5000 server on Cloudflare and connecting their AI clients to it. Use when the user wants to set up, install, deploy or self-host memory-5000 or a shared memory for their AI clients, or when the shared-memory skill finds no server yet.
 ---
 
 <!--
@@ -8,7 +8,7 @@ SPDX-FileCopyrightText: 2026 Curtis Galloway
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Deploy memory-mcp
+# Deploy memory-5000
 
 The repository README's "Deploy your own" section is the source of truth for the steps.
 Read it from the checkout before you start and follow it, not this file, where the two
@@ -33,7 +33,7 @@ for the account ID). If the checkout is missing, clone it.
 | --- | --- | --- |
 | 1. Clone, `npm ci`, `wrangler login` | Agent runs the commands; the user finishes the browser sign-in | `npx wrangler whoami` shows their account |
 | 2. Create the notes repo and KV namespace | Agent | Note the KV `id` it prints. Do not save or repeat the repo token it prints |
-| 3. Find the Worker address | User reads their subdomain from the Cloudflare dashboard, or agent reads it from `wrangler whoami` output if shown | An address of the form `https://memory-mcp.<subdomain>.workers.dev` |
+| 3. Find the Worker address | User reads their subdomain from the Cloudflare dashboard, or agent reads it from `wrangler whoami` output if shown | An address of the form `https://memory-5000.<subdomain>.workers.dev` |
 | 4. Create the GitHub OAuth app | User, in the browser. Give them the exact Homepage URL and callback URL to paste | They tell you the Client ID. The secret stays with them |
 | 5. Write `deploy/<name>.json` | Agent | No `REPLACE-WITH` left: `grep REPLACE deploy/<name>.json` prints nothing |
 | 6. `npm run deploy -- <name>` | Agent | The command ends without an error and names the Worker |

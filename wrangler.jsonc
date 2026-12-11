@@ -7,7 +7,7 @@
 // main, compatibility_date and compatibility_flags from here.
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "memory-mcp-dev",
+	"name": "memory-5000-dev",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-11-18",
 	// global_fetch_strictly_public is required by the OAuth provider for

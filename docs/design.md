@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Curtis Galloway
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# memory-mcp — Design
+# memory-5000 — Design
 
 This document describes the server as built: what it must do, how it does it, and why
 each main choice was made.
@@ -194,7 +194,7 @@ hide the tools until asked; an instruction that began "when the user asks about 
 was read as conditional and skipped.
 
 Every tool answer carries the time the Worker took in its `_meta` (data about the call,
-not text for the model) under `memory-mcp/worker_ms`. The timing run reads it there.
+not text for the model) under `memory-5000/worker_ms`. The timing run reads it there.
 
 ### Write flow (`memory_write`)
 

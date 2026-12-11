@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Curtis Galloway
 # SPDX-License-Identifier: Apache-2.0
-"""Keep a full local copy of the memory-mcp notes repo up to date. One run.
+"""Keep a full local copy of the memory-5000 notes repo up to date. One run.
 
 Meant to be installed as /usr/local/bin/memory-archive and started every 15
 minutes by memory-archive.timer. Setup and runbook: README.md beside this file.
@@ -619,7 +619,7 @@ def parse_args(argv):
     """The program takes no arguments; this gives it --help."""
     parser = argparse.ArgumentParser(
         prog="memory-archive",
-        description="Keep a full local copy of the memory-mcp notes repo up to "
+        description="Keep a full local copy of the memory-5000 notes repo up to "
         "date. One run: fetch, then fast-forward main.",
         epilog=HELP_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,

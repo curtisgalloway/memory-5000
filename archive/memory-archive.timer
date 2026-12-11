@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Curtis Galloway
 # SPDX-License-Identifier: Apache-2.0
 [Unit]
-Description=Run the memory-mcp archive fetch every 15 minutes
+Description=Run the memory-5000 archive fetch every 15 minutes
 
 [Timer]
 # :00, :15, :30, :45. No random delay and one-second accuracy, so the gap
